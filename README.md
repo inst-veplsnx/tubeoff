@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tubeoff — a YouTube-style video platform
 
-## Getting Started
+A local-first, full-featured video platform built with Next.js, `node:sqlite`, and Mux.
+Accounts, channels, uploads, subscriptions, playlists, threaded comments, reactions,
+watch history, notifications, search/trending, and a creator studio — all running locally.
 
-First, run the development server:
+- **Next.js** (App Router, TS) — runs locally, no hosting needed.
+- **`node:sqlite`** (Node 24 stdlib) — one file at `data/app.db`, no ORM, no external DB.
+- **Mux** — buys the hard part: upload → transcode → adaptive HLS playback + CDN.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # already done if you scaffolded here
+npm run dev      # http://localhost:3000
+npm test         # node:test self-checks of the data layer (14 tests)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The home page is seeded with public sample videos, so it works immediately. Create an
+account (top-right **Sign in**) to upload, subscribe, comment, and build playlists.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Area | What works |
+|---|---|
+| **Auth** | Local username/password, scrypt-hashed, DB sessions + httpOnly cookie. Each user gets a channel. |
+| **Upload** | Mux direct upload (transcodes, status polled on read) **or** "Add from URL" (no Mux needed). Category, tags, visibility (public/unlisted/private). |
+| **Watch** | Mux player or `<video>` fallback, resume from last position, autoplay-next (in playlist or related). |
+| **Engagement** | Per-user like/dislike (synced counters), threaded comments with replies, comment likes, edit/delete your own. |
+| **Channels** | Subscribe/unsubscribe, subscriber counts, banner + description, Videos/Playlists/About tabs. |
+| **Library** | Watch history (with resume + clear), Watch Later, Liked videos, playlists (create/add/remove). |
+| **Discovery** | Category filter chips, trending (recency-weighted views), search across title/description/channel/tags, related-by-tag. |
+| **Studio** | Your videos (incl. hidden) with stats, edit metadata/visibility, delete, customize channel. |
+| **Notifications** | New-upload fan-out to subscribers, bell with unread badge, mark-read on view. |
 
-## Learn More
+## Mux setup (optional — only for file uploads)
 
-To learn more about Next.js, take a look at the following resources:
+1. Free account at [dashboard.mux.com](https://dashboard.mux.com) → Settings → Access Tokens (Video read+write).
+2. `cp .env.example .env.local` and fill `MUX_TOKEN_ID` / `MUX_TOKEN_SECRET`.
+3. Restart `npm run dev`. Files upload to Mux, transcode, and appear when ready.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without Mux, use **Add from URL** on `/upload` — paste any `.mp4`/HLS link.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Layout
 
-## Deploy on Vercel
+```
+src/lib/db/        SQLite: core (schema/seed), channels, videos, users, social,
+                   playlists, history, comments, notifications (barrel at index.ts)
+src/lib/auth.ts    session cookie → current user/channel helpers
+src/lib/mux.ts     direct uploads + asset-status polling
+src/app/           home, watch, channel, results, trending, subscriptions, library,
+                   history, playlist, studio, notifications, login, upload, api/*
+src/components/    TopBar, Sidebar, VideoCard/Grid, Player, ReactionBar, SubscribeButton,
+                   SaveButton, Comments, UploadForm, edit forms, CategoryChips, …
+tests/             node:test data-layer checks
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes / deliberate scope choices
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **No global loading skeleton** — local SQLite reads are sub-millisecond, and a streaming
+  `loading.tsx` turns `notFound()` into a soft-404 (HTTP 200). Dropped it to keep real 404s.
+- **View counting** is per page-load (fine for a local app). **Theater mode** was skipped.
+- When this needs real scale/multi-user hosting, swap `node:sqlite` for Postgres and add
+  Mux webhooks (status is polled locally instead of webhook'd).
