@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ListVideo } from "lucide-react";
 import { getChannelWithStats, isSubscribed, listPlaylists, listVideos } from "@/lib/db";
 import { refreshList } from "@/lib/mux";
 import { currentViewer } from "@/lib/auth";
@@ -84,7 +85,9 @@ export default async function Channel({
                   <div className="relative aspect-video rounded-xl overflow-hidden bg-white/5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {p.cover_thumbnail && <img src={p.cover_thumbnail} alt="" className="w-full h-full object-cover" />}
-                    <span className="absolute bottom-1 right-1 px-1.5 text-xs bg-black/80 rounded">{p.item_count} 🎞</span>
+                    <span className="absolute bottom-1 right-1 flex items-center gap-1 px-1.5 py-0.5 text-xs bg-black/80 rounded">
+                      <ListVideo className="w-3 h-3" /> {p.item_count}
+                    </span>
                   </div>
                   <h3 className="font-medium text-sm mt-2">{p.title}</h3>
                 </Link>

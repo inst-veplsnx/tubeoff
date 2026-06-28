@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ThumbsUp } from "lucide-react";
 import type { Comment, CommentThread } from "@/lib/types";
 import { avatarLetter, formatViews, timeAgo } from "@/lib/format";
 
@@ -236,8 +237,14 @@ function CommentRow({
         )}
 
         <div className="flex items-center gap-4 mt-1 text-xs text-white/60">
-          <button onClick={like} className={`hover:text-white ${liked ? "text-blue-400" : ""}`}>
-            👍 {likes > 0 ? formatViews(likes) : ""}
+          <button
+            onClick={like}
+            aria-label="Like comment"
+            aria-pressed={liked}
+            className={`flex items-center gap-1 hover:text-white ${liked ? "text-blue-400" : ""}`}
+          >
+            <ThumbsUp className={`w-3.5 h-3.5 ${liked ? "fill-current" : ""}`} />
+            {likes > 0 ? formatViews(likes) : ""}
           </button>
           {onReplyAdded && (
             <button onClick={() => setReplying((r) => !r)} className="hover:text-white">

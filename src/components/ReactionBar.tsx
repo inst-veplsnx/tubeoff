@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { formatViews } from "@/lib/format";
 import type { ReactionKind } from "@/lib/types";
 
@@ -52,17 +53,21 @@ export default function ReactionBar({
     <div className="flex items-center rounded-full bg-white/10 overflow-hidden">
       <button
         onClick={() => react("like")}
+        aria-label="Like"
+        aria-pressed={reaction === "like"}
         className={`flex items-center gap-2 px-4 h-10 hover:bg-white/10 ${reaction === "like" ? "text-blue-400" : ""}`}
       >
-        <span>👍</span>
+        <ThumbsUp className={`w-5 h-5 ${reaction === "like" ? "fill-current" : ""}`} />
         <span>{formatViews(likes)}</span>
       </button>
       <span className="w-px h-5 bg-white/20" />
       <button
         onClick={() => react("dislike")}
+        aria-label="Dislike"
+        aria-pressed={reaction === "dislike"}
         className={`flex items-center gap-2 px-4 h-10 hover:bg-white/10 ${reaction === "dislike" ? "text-red-400" : ""}`}
       >
-        <span>👎</span>
+        <ThumbsDown className={`w-5 h-5 ${reaction === "dislike" ? "fill-current" : ""}`} />
         <span>{formatViews(dislikes)}</span>
       </button>
     </div>

@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Play } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -36,8 +37,11 @@ export default function LoginPage() {
 
   return (
     <div className="max-w-sm mx-auto px-6 py-16">
-      <div className="flex items-center gap-1 text-2xl font-bold justify-center mb-6">
-        <span className="text-red-600 text-3xl leading-none">▶</span> Tubeoff
+      <div className="flex items-center gap-2 text-2xl font-bold justify-center mb-6">
+        <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-red-600">
+          <Play className="w-5 h-5 fill-white text-white" />
+        </span>
+        Tubeoff
       </div>
 
       <div className="flex gap-2 mb-5 text-sm">

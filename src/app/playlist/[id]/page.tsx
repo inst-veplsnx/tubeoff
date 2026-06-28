@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Play } from "lucide-react";
 import { getPlaylist, playlistVideos } from "@/lib/db";
 import { refreshList } from "@/lib/mux";
 import { currentUser } from "@/lib/auth";
@@ -36,7 +37,7 @@ export default async function PlaylistPage({ params }: { params: Promise<{ id: s
             href={`/watch/${videos[0].id}?list=${playlist.id}`}
             className="mt-4 inline-flex items-center justify-center gap-2 w-full h-10 rounded-full bg-white text-black font-medium hover:bg-white/90"
           >
-            ▶ Play all
+            <Play className="w-4 h-4 fill-current" /> Play all
           </Link>
         )}
       </aside>

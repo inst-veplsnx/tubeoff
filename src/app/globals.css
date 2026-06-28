@@ -8,9 +8,36 @@ html,
 body {
   background: #0f0f0f;
   color: #f1f1f1;
-  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 mux-player {
   --controls-backdrop-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Clickable affordance */
+button:not(:disabled),
+a,
+[role="button"],
+summary,
+label:has(> input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+/* Visible keyboard focus (mouse clicks don't trigger :focus-visible) */
+:focus-visible {
+  outline: 2px solid #3ea6ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect the user's motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
