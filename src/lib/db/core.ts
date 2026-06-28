@@ -184,7 +184,14 @@ function maybeSeed(): void {
   const existing = db.prepare(`SELECT COUNT(*) AS n FROM videos`).get() as { n: number };
   if (existing.n > 0) return;
 
-  const base = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/";
+  // Real, reliably-hosted demo content via Mux public test assets (thumbnails + playback).
+  const PB = [
+    "VZtzUzGRv02OhRnZCxcNg49OilvolTqdnFLEqBsTwaxU",
+    "DS00Spx1CV902MCtPj5WknGlR102V5HFkDe",
+    "qxb01i6T202018GFS02vp9RIe01icTcDCjVzQpmaB00CUisJ4",
+  ];
+  const muxThumb = (pb: number, t: number) =>
+    `https://image.mux.com/${PB[pb]}/thumbnail.jpg?width=640&height=360&fit_mode=smartcrop&time=${t}`;
   const channels = [
     { name: "Blender Open Movies", color: "#f59e0b", desc: "Award-winning open movies made with Blender." },
     { name: "Sample Studio", color: "#3b82f6", desc: "Short demo clips for testing playback." },
@@ -192,14 +199,14 @@ function maybeSeed(): void {
   const day = 86_400_000;
   const now = Date.now();
   const videos = [
-    { ch: 0, title: "Big Buck Bunny", file: "BigBuckBunny", dur: 596, days: 12, views: 1_204_553, likes: 48_201, dislikes: 612, cat: "Animation", tags: "blender,animation,short", desc: "A big rabbit takes revenge on three rodents who bully him. The classic Blender open movie." },
-    { ch: 0, title: "Elephant Dream", file: "ElephantsDream", dur: 653, days: 34, views: 842_119, likes: 22_004, dislikes: 410, cat: "Animation", tags: "blender,animation,surreal", desc: "The world's first open movie, made entirely with Blender." },
-    { ch: 0, title: "Sintel", file: "Sintel", dur: 888, days: 6, views: 3_410_882, likes: 121_540, dislikes: 1_820, cat: "Film", tags: "blender,dragon,fantasy", desc: "A lonely girl befriends a baby dragon and sets out to find it again." },
-    { ch: 0, title: "Tears of Steel", file: "TearsOfSteel", dur: 734, days: 3, views: 207_338, likes: 9_812, dislikes: 230, cat: "Film", tags: "blender,scifi,vfx", desc: "A sci-fi short set in a future Amsterdam — a VFX test for Blender." },
-    { ch: 1, title: "For Bigger Blazes", file: "ForBiggerBlazes", dur: 15, days: 1, views: 58_220, likes: 1_204, dislikes: 40, cat: "Tech", tags: "demo,chromecast", desc: "Chromecast sample clip." },
-    { ch: 1, title: "For Bigger Escapes", file: "ForBiggerEscapes", dur: 15, days: 2, views: 91_004, likes: 2_551, dislikes: 60, cat: "Tech", tags: "demo,chromecast", desc: "Chromecast sample clip." },
-    { ch: 1, title: "For Bigger Fun", file: "ForBiggerFun", dur: 60, days: 9, views: 30_115, likes: 770, dislikes: 22, cat: "Tech", tags: "demo,chromecast", desc: "Chromecast sample clip." },
-    { ch: 1, title: "For Bigger Joyrides", file: "ForBiggerJoyrides", dur: 15, days: 22, views: 412_990, likes: 14_330, dislikes: 300, cat: "Tech", tags: "demo,chromecast", desc: "Chromecast sample clip." },
+    { ch: 0, title: "Big Buck Bunny", pb: 0, t: 5, dur: 596, days: 12, views: 1_204_553, likes: 48_201, dislikes: 612, cat: "Animation", tags: "blender,animation,short", desc: "A big rabbit takes revenge on three rodents who bully him. The classic Blender open movie." },
+    { ch: 0, title: "Elephant Dream", pb: 1, t: 10, dur: 653, days: 34, views: 842_119, likes: 22_004, dislikes: 410, cat: "Animation", tags: "blender,animation,surreal", desc: "The world's first open movie, made entirely with Blender." },
+    { ch: 0, title: "Sintel", pb: 2, t: 6, dur: 888, days: 6, views: 3_410_882, likes: 121_540, dislikes: 1_820, cat: "Film", tags: "blender,dragon,fantasy", desc: "A lonely girl befriends a baby dragon and sets out to find it again." },
+    { ch: 0, title: "Tears of Steel", pb: 0, t: 60, dur: 734, days: 3, views: 207_338, likes: 9_812, dislikes: 230, cat: "Film", tags: "blender,scifi,vfx", desc: "A sci-fi short set in a future Amsterdam, a VFX test for Blender." },
+    { ch: 1, title: "City Timelapse", pb: 1, t: 30, dur: 142, days: 1, views: 58_220, likes: 1_204, dislikes: 40, cat: "Tech", tags: "demo,timelapse", desc: "A short demo clip for testing playback." },
+    { ch: 1, title: "Ocean Waves", pb: 2, t: 12, dur: 98, days: 2, views: 91_004, likes: 2_551, dislikes: 60, cat: "Tech", tags: "demo,nature", desc: "A short demo clip for testing playback." },
+    { ch: 1, title: "Mountain Drone Pass", pb: 0, t: 120, dur: 167, days: 9, views: 30_115, likes: 770, dislikes: 22, cat: "Tech", tags: "demo,drone", desc: "A short demo clip for testing playback." },
+    { ch: 1, title: "Studio Session", pb: 1, t: 75, dur: 211, days: 22, views: 412_990, likes: 14_330, dislikes: 300, cat: "Music", tags: "demo,music", desc: "A short demo clip for testing playback." },
   ];
 
   const insChannel = db.prepare(
@@ -216,7 +223,7 @@ function maybeSeed(): void {
     `INSERT INTO videos
       (id, channel_id, title, description, status, mux_upload_id, mux_asset_id, mux_playback_id,
        src, thumbnail, duration, views, likes, dislikes, category, tags, visibility, created_at)
-     VALUES (?, ?, ?, ?, 'ready', NULL, NULL, NULL, ?, ?, ?, ?, ?, ?, ?, ?, 'public', ?)`,
+     VALUES (?, ?, ?, ?, 'ready', NULL, NULL, ?, NULL, ?, ?, ?, ?, ?, ?, ?, 'public', ?)`,
   );
   videos.forEach((v, i) => {
     insVideo.run(
@@ -224,8 +231,8 @@ function maybeSeed(): void {
       chIds[v.ch],
       v.title,
       v.desc,
-      `${base}${v.file}.mp4`,
-      `${base}images/${v.file}.jpg`,
+      PB[v.pb],
+      muxThumb(v.pb, v.t),
       v.dur,
       v.views,
       v.likes,

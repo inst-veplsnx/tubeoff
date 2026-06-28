@@ -109,12 +109,12 @@ export default function Comments({
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder={me ? "Add a comment…" : "Sign in to comment"}
-          className="flex-1 px-3 h-10 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500"
+          className="flex-1 px-3 h-10 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500"
         />
         <button
           type="submit"
           disabled={busy || (!!me && !body.trim())}
-          className="px-4 h-10 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-40"
+          className="px-4 h-10 rounded-full bg-red-600 hover:bg-red-500 disabled:opacity-40"
         >
           Comment
         </button>
@@ -223,9 +223,9 @@ function CommentRow({
             <input
               value={editBody}
               onChange={(e) => setEditBody(e.target.value)}
-              className="flex-1 px-2 h-9 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500"
+              className="flex-1 px-2 h-9 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500"
             />
-            <button onClick={saveEdit} className="px-3 h-9 rounded-full bg-blue-600 hover:bg-blue-500 text-sm">
+            <button onClick={saveEdit} className="px-3 h-9 rounded-full bg-red-600 hover:bg-red-500 text-sm">
               Save
             </button>
             <button onClick={() => setEditing(false)} className="px-3 h-9 rounded-full hover:bg-white/10 text-sm">
@@ -241,7 +241,7 @@ function CommentRow({
             onClick={like}
             aria-label="Like comment"
             aria-pressed={liked}
-            className={`flex items-center gap-1 hover:text-white ${liked ? "text-blue-400" : ""}`}
+            className={`flex items-center gap-1 hover:text-white ${liked ? "text-red-400" : ""}`}
           >
             <ThumbsUp className={`w-3.5 h-3.5 ${liked ? "fill-current" : ""}`} />
             {likes > 0 ? formatViews(likes) : ""}
@@ -269,9 +269,9 @@ function CommentRow({
               value={replyBody}
               onChange={(e) => setReplyBody(e.target.value)}
               placeholder="Add a reply…"
-              className="flex-1 px-2 h-9 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500"
+              className="flex-1 px-2 h-9 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500"
             />
-            <button type="submit" className="px-3 h-9 rounded-full bg-blue-600 hover:bg-blue-500 text-sm">
+            <button type="submit" className="px-3 h-9 rounded-full bg-red-600 hover:bg-red-500 text-sm">
               Reply
             </button>
           </form>

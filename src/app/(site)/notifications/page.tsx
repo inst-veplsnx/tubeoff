@@ -31,7 +31,7 @@ export default async function Notifications() {
               <Link
                 key={n.id}
                 href={n.video_id ? `/watch/${n.video_id}` : "#"}
-                className={`flex items-center gap-3 py-3 ${n.read ? "" : "bg-blue-500/5"} -mx-3 px-3 rounded-lg hover:bg-white/5`}
+                className={`flex items-center gap-3 py-3 ${n.read ? "" : "bg-red-500/5"} -mx-3 px-3 rounded-lg hover:bg-white/5`}
               >
                 <span
                   className="flex items-center justify-center w-10 h-10 shrink-0 rounded-full text-sm font-bold text-black"

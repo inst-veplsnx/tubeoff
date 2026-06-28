@@ -120,7 +120,7 @@ export default async function Watch({
                 .map((t) => t.trim())
                 .filter(Boolean)
                 .map((t) => (
-                  <Link key={t} href={`/results?q=${encodeURIComponent(t)}`} className="text-blue-400 hover:underline">
+                  <Link key={t} href={`/results?q=${encodeURIComponent(t)}`} className="text-zinc-400 hover:text-white">
                     #{t}
                   </Link>
                 ))}

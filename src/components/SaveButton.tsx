@@ -96,7 +96,7 @@ export default function SaveButton({
         onClick={openMenu}
         aria-label="Save to playlist"
         aria-expanded={open}
-        className="flex items-center gap-2 px-4 h-10 rounded-full bg-white/10 hover:bg-white/20"
+        className="flex items-center gap-2 px-4 h-10 rounded-full bg-white/10 hover:bg-white/20 transition active:scale-[0.97]"
       >
         <ListPlus className="w-5 h-5" />
         <span className="hidden sm:inline">Save</span>
@@ -123,9 +123,9 @@ export default function SaveButton({
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="New playlist"
                 autoFocus
-                className="flex-1 px-2 h-8 rounded bg-white/10 border border-white/15 outline-none focus:border-blue-500"
+                className="flex-1 px-2 h-8 rounded bg-white/10 border border-white/15 outline-none focus:border-red-500"
               />
-              <button type="submit" className="px-2 h-8 rounded bg-blue-600 hover:bg-blue-500">
+              <button type="submit" className="px-2 h-8 rounded bg-red-600 hover:bg-red-500">
                 Add
               </button>
             </form>

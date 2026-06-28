@@ -16,7 +16,7 @@ export default function VideoCard({ v }: { v: VideoWithChannel }) {
           <div className="w-full h-full flex items-center justify-center text-white/30 text-sm">No preview</div>
         )}
         {dur && (
-          <span className="absolute bottom-1 right-1 px-1 text-xs bg-black/80 rounded">{dur}</span>
+          <span className="absolute bottom-1 right-1 px-1 text-xs bg-black/80 rounded tabular-nums">{dur}</span>
         )}
         {v.status !== "ready" && (
           <span className="absolute bottom-1 left-1 px-1.5 text-xs bg-yellow-600 text-black rounded">
@@ -35,7 +35,7 @@ export default function VideoCard({ v }: { v: VideoWithChannel }) {
         <div className="min-w-0">
           <h3 className="font-medium text-sm leading-snug line-clamp-2">{v.title}</h3>
           <p className="text-xs text-white/60 mt-1">{v.channel_name}</p>
-          <p className="text-xs text-white/60">
+          <p className="text-xs text-white/60 tabular-nums">
             {formatViews(v.views)} views • {timeAgo(v.created_at)}
           </p>
         </div>

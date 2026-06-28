@@ -51,7 +51,7 @@ export default function SubscribeButton({
       <button
         onClick={toggle}
         disabled={busy}
-        className={`px-4 h-10 rounded-full font-medium disabled:opacity-50 ${
+        className={`px-4 h-10 rounded-full font-medium disabled:opacity-50 transition active:scale-[0.97] ${
           subscribed ? "bg-white/15 text-white hover:bg-white/25" : "bg-white text-black hover:bg-white/90"
         }`}
       >

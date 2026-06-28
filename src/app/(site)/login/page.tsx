@@ -33,7 +33,7 @@ export default function LoginPage() {
     router.refresh();
   }
 
-  const field = "w-full px-3 h-11 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500";
+  const field = "w-full px-3 h-11 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500";
 
   return (
     <div className="max-w-sm mx-auto px-6 py-16">
@@ -79,14 +79,14 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={busy || !username || !password}
-          className="h-11 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-40 font-medium"
+          className="h-11 rounded-full bg-red-600 hover:bg-red-500 disabled:opacity-40 font-medium"
         >
           {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Create account"}
         </button>
       </form>
 
       <p className="text-xs text-white/50 mt-4 text-center">
-        Local accounts only — passwords are scrypt-hashed in your SQLite file.
+        Local accounts only. Passwords are scrypt-hashed in your SQLite file.
       </p>
     </div>
   );

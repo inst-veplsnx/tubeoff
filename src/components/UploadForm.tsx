@@ -61,7 +61,7 @@ export default function UploadForm({ channelName }: { channelName: string }) {
     setBusy(false);
   }
 
-  const field = "w-full px-3 h-10 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500";
+  const field = "w-full px-3 h-10 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500";
 
   return (
     <div className="max-w-2xl mx-auto p-6">
@@ -78,7 +78,7 @@ export default function UploadForm({ channelName }: { channelName: string }) {
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500 mt-1"
+            className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500 mt-1"
             rows={3}
             placeholder="Optional"
           />
@@ -143,7 +143,7 @@ export default function UploadForm({ channelName }: { channelName: string }) {
           <button
             type="submit"
             disabled={busy || !title.trim() || !src.trim()}
-            className="self-start px-5 h-10 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-40"
+            className="self-start px-5 h-10 rounded-full bg-red-600 hover:bg-red-500 disabled:opacity-40"
           >
             {busy ? "Saving…" : "Add video"}
           </button>

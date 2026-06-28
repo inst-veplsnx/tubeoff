@@ -49,7 +49,7 @@ export default async function Library() {
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold">History</h2>
           {history.length > 0 && (
-            <Link href="/history" className="text-sm text-blue-400 hover:underline">
+            <Link href="/history" className="text-sm text-zinc-400 hover:text-white">
               View all
             </Link>
           )}

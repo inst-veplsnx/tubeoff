@@ -36,9 +36,10 @@ export function formatDuration(sec: number | null): string | null {
 }
 
 export function thumbUrl(v: VideoWithChannel): string | null {
+  if (v.thumbnail) return v.thumbnail;
   if (v.mux_playback_id)
     return `https://image.mux.com/${v.mux_playback_id}/thumbnail.jpg?width=640&height=360&fit_mode=smartcrop`;
-  return v.thumbnail || null;
+  return null;
 }
 
 export function avatarLetter(name: string): string {

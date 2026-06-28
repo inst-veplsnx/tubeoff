@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ListVideo } from "lucide-react";
+import { ArrowRight, ListVideo } from "lucide-react";
 import { getChannelWithStats, isSubscribed, listPlaylists, listVideos } from "@/lib/db";
 import { refreshList } from "@/lib/mux";
 import { currentViewer } from "@/lib/auth";
@@ -100,8 +100,8 @@ export default async function Channel({
         <div className="p-6 max-w-2xl">
           <p className="whitespace-pre-wrap text-white/80">{channel.description || "No channel description."}</p>
           {isOwn && (
-            <Link href="/studio/channel" className="inline-block mt-4 text-blue-400 hover:underline text-sm">
-              Edit channel →
+            <Link href="/studio/channel" className="inline-flex items-center gap-1.5 mt-4 text-zinc-400 hover:text-white text-sm">
+              Edit channel <ArrowRight className="w-4 h-4" />
             </Link>
           )}
         </div>

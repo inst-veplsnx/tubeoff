@@ -6,7 +6,7 @@ export async function POST(req: Request) {
   const { username, password } = await req.json().catch(() => ({}));
   const name = (username || "").trim();
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(name)) {
-    return NextResponse.json({ error: "Username must be 3–20 letters, numbers, or underscores." }, { status: 400 });
+    return NextResponse.json({ error: "Username must be 3-20 letters, numbers, or underscores." }, { status: 400 });
   }
   if (typeof password !== "string" || password.length < 6) {
     return NextResponse.json({ error: "Password must be at least 6 characters." }, { status: 400 });

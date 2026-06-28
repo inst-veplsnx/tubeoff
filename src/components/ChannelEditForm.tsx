@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Check } from "lucide-react";
 
 export default function ChannelEditForm({
   channel,
@@ -31,7 +32,7 @@ export default function ChannelEditForm({
     }
   }
 
-  const field = "w-full px-3 h-10 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500";
+  const field = "w-full px-3 h-10 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500";
 
   return (
     <form onSubmit={save} className="flex flex-col gap-4 max-w-2xl">
@@ -47,7 +48,7 @@ export default function ChannelEditForm({
           onChange={(e) => setDescription(e.target.value)}
           rows={4}
           placeholder="Tell viewers about your channel"
-          className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-blue-500 mt-1"
+          className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/15 outline-none focus:border-red-500 mt-1"
         />
       </label>
       <label className="text-sm text-white/70 flex items-center gap-3">
@@ -56,10 +57,14 @@ export default function ChannelEditForm({
         <span className="text-white/50">{bannerColor}</span>
       </label>
       <div className="flex items-center gap-3 mt-2">
-        <button type="submit" disabled={busy} className="px-5 h-10 rounded-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50">
+        <button type="submit" disabled={busy} className="px-5 h-10 rounded-full bg-red-600 hover:bg-red-500 disabled:opacity-50">
           {busy ? "Saving…" : "Save changes"}
         </button>
-        {saved && <span className="text-green-400 text-sm">Saved ✓</span>}
+        {saved && (
+          <span className="flex items-center gap-1 text-green-400 text-sm">
+            <Check className="w-4 h-4" /> Saved
+          </span>
+        )}
       </div>
     </form>
   );

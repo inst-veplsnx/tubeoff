@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { getVideo } from "@/lib/db";
 import { currentViewer } from "@/lib/auth";
@@ -17,8 +18,8 @@ export default async function EditVideo({ params }: { params: Promise<{ videoId:
 
   return (
     <div className="p-6">
-      <Link href="/studio" className="text-sm text-blue-400 hover:underline">
-        ← Back to Studio
+      <Link href="/studio" className="inline-flex items-center gap-1.5 text-sm text-zinc-400 hover:text-white">
+        <ArrowLeft className="w-4 h-4" /> Back to Studio
       </Link>
       <h1 className="text-2xl font-bold my-4">Edit video</h1>
       <VideoEditForm

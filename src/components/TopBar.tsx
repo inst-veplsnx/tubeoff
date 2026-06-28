@@ -49,7 +49,7 @@ export default function TopBar({ session, unread = 0 }: { session: SessionInfo |
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search"
           aria-label="Search videos"
-          className="flex-1 px-4 h-10 rounded-l-full bg-[#121212] border border-white/20 outline-none focus:border-blue-500"
+          className="flex-1 px-4 h-10 rounded-l-full bg-[#121212] border border-white/20 outline-none focus:border-red-500"
         />
         <button
           type="submit"
@@ -125,7 +125,7 @@ export default function TopBar({ session, unread = 0 }: { session: SessionInfo |
       ) : (
         <Link
           href="/login"
-          className="flex items-center gap-2 px-4 h-10 rounded-full border border-blue-500/60 text-blue-400 hover:bg-blue-500/10 shrink-0"
+          className="flex items-center gap-2 px-4 h-10 rounded-full border border-red-500/60 text-red-400 hover:bg-red-500/10 shrink-0"
         >
           Sign in
         </Link>

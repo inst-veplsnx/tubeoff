@@ -31,7 +31,7 @@ export default async function Studio() {
           <Link href="/studio/channel" className="px-4 h-10 flex items-center rounded-full bg-white/10 hover:bg-white/20 text-sm">
             Customize channel
           </Link>
-          <Link href="/upload" className="px-4 h-10 flex items-center gap-2 rounded-full bg-blue-600 hover:bg-blue-500 text-sm">
+          <Link href="/upload" className="px-4 h-10 flex items-center gap-2 rounded-full bg-red-600 hover:bg-red-500 text-sm">
             <Upload className="w-4 h-4" /> Upload
           </Link>
         </div>

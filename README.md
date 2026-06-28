@@ -1,64 +1,106 @@
-# Tubeoff — a YouTube-style video platform
+# Tubeoff
 
-A local-first, full-featured video platform built with Next.js, `node:sqlite`, and Mux.
-Accounts, channels, uploads, subscriptions, playlists, threaded comments, reactions,
-watch history, notifications, search/trending, and a creator studio — all running locally.
+A full, YouTube-style video platform built with Next.js, the Node 24 built-in
+`node:sqlite`, and Mux for video. Accounts, channels, uploads, subscriptions,
+playlists, threaded comments, reactions, watch history, notifications, search,
+trending, a creator studio, and a marketing landing page. Runs entirely on your
+machine, no hosting required.
 
-- **Next.js** (App Router, TS) — runs locally, no hosting needed.
-- **`node:sqlite`** (Node 24 stdlib) — one file at `data/app.db`, no ORM, no external DB.
-- **Mux** — buys the hard part: upload → transcode → adaptive HLS playback + CDN.
+![Tubeoff landing page](docs/media/landing-scroll.gif)
 
-## Run it
+## Screenshots
+
+| Home feed | Watch page |
+| --- | --- |
+| ![Home feed](docs/media/home.png) | ![Watch page](docs/media/watch.png) |
+
+![Landing hero](docs/media/landing.png)
+
+## Quick start
 
 ```bash
-npm install      # already done if you scaffolded here
+npm install
 npm run dev      # http://localhost:3000
-npm test         # node:test self-checks of the data layer (14 tests)
+npm test         # node:test self-checks of the data layer
 ```
 
-The home page is seeded with public sample videos, so it works immediately. Create an
-account (top-right **Sign in**) to upload, subscribe, comment, and build playlists.
+The home feed is seeded with real demo videos (served through Mux public test
+assets), so it works the moment you start it. Create an account from the top
+right to upload, subscribe, comment, and build playlists.
 
-## Features
+## What it does
 
-| Area | What works |
-|---|---|
-| **Auth** | Local username/password, scrypt-hashed, DB sessions + httpOnly cookie. Each user gets a channel. |
-| **Upload** | Mux direct upload (transcodes, status polled on read) **or** "Add from URL" (no Mux needed). Category, tags, visibility (public/unlisted/private). |
-| **Watch** | Mux player or `<video>` fallback, resume from last position, autoplay-next (in playlist or related). |
-| **Engagement** | Per-user like/dislike (synced counters), threaded comments with replies, comment likes, edit/delete your own. |
-| **Channels** | Subscribe/unsubscribe, subscriber counts, banner + description, Videos/Playlists/About tabs. |
-| **Library** | Watch history (with resume + clear), Watch Later, Liked videos, playlists (create/add/remove). |
-| **Discovery** | Category filter chips, trending (recency-weighted views), search across title/description/channel/tags, related-by-tag. |
-| **Studio** | Your videos (incl. hidden) with stats, edit metadata/visibility, delete, customize channel. |
-| **Notifications** | New-upload fan-out to subscribers, bell with unread badge, mark-read on view. |
+| Area | Details |
+| --- | --- |
+| Accounts | Username and password, scrypt-hashed, with database sessions and an httpOnly cookie. Every user gets a channel. |
+| Upload | Mux direct upload (transcode, then status is polled on read) or add-from-URL. Category, tags, and visibility (public, unlisted, private). |
+| Watch | Mux player or a native fallback, resume from your last position, and autoplay-next within a playlist or the related list. |
+| Engagement | Per-user like and dislike with synced counts, threaded comments with replies and likes, edit and delete your own. |
+| Channels | Subscribe and unsubscribe, subscriber counts, a customizable banner and description, and Videos, Playlists, and About tabs. |
+| Library | Watch history with resume and clear, Watch Later, liked videos, and playlists you can create, add to, and remove from. |
+| Discovery | Category filter chips, a trending feed ranked by recency-weighted views, search across title, description, channel, and tags, and related-by-tag suggestions. |
+| Studio | Your videos with stats, edit metadata and visibility, delete, and channel customization. |
+| Notifications | New-upload fan-out to subscribers, a bell with an unread badge, and mark-read on view. |
+| Landing | A dedicated marketing page at `/welcome` with its own design language, separate from the product chrome. |
 
-## Mux setup (optional — only for file uploads)
+## Tech stack
 
-1. Free account at [dashboard.mux.com](https://dashboard.mux.com) → Settings → Access Tokens (Video read+write).
-2. `cp .env.example .env.local` and fill `MUX_TOKEN_ID` / `MUX_TOKEN_SECRET`.
-3. Restart `npm run dev`. Files upload to Mux, transcode, and appear when ready.
+- Next.js (App Router, TypeScript) with route groups: a `(site)` group carries the
+  product chrome, and the marketing landing lives outside it.
+- `node:sqlite` (Node 24 standard library) for storage. One file at `data/app.db`,
+  no ORM and no external database. The data layer is split into focused modules
+  under `src/lib/db`.
+- Mux for upload, transcoding, adaptive playback, and thumbnails. Status is polled
+  on read, so no webhook tunnel is needed for local development.
+- Tailwind v4 for styling. Lucide icons in the product UI; the landing uses Phosphor.
 
-Without Mux, use **Add from URL** on `/upload` — paste any `.mp4`/HLS link.
+## Uploading your own videos
 
-## Layout
+Two ways, from `/upload`:
+
+1. Add from URL. Paste any mp4 or HLS link. No setup needed.
+2. Upload a file with Mux. Create a free account at
+   [dashboard.mux.com](https://dashboard.mux.com), make an access token with video
+   read and write, then:
+
+   ```bash
+   cp .env.example .env.local   # fill in MUX_TOKEN_ID and MUX_TOKEN_SECRET
+   npm run dev
+   ```
+
+   Files upload straight to Mux, transcode, and appear when ready.
+
+## Project layout
 
 ```
-src/lib/db/        SQLite: core (schema/seed), channels, videos, users, social,
-                   playlists, history, comments, notifications (barrel at index.ts)
-src/lib/auth.ts    session cookie → current user/channel helpers
-src/lib/mux.ts     direct uploads + asset-status polling
-src/app/           home, watch, channel, results, trending, subscriptions, library,
-                   history, playlist, studio, notifications, login, upload, api/*
-src/components/    TopBar, Sidebar, VideoCard/Grid, Player, ReactionBar, SubscribeButton,
-                   SaveButton, Comments, UploadForm, edit forms, CategoryChips, …
+src/lib/db/        SQLite: core (schema, seed), channels, videos, users,
+                   social, history, playlists, comments, notifications
+src/lib/auth.ts    session cookie to current user and channel
+src/lib/mux.ts     direct uploads and asset-status polling
+src/app/(site)/    product routes (home, watch, channel, results, trending,
+                   subscriptions, library, history, playlist, studio,
+                   notifications, login, upload) under a chrome layout
+src/app/welcome/   marketing landing page
+src/components/     TopBar, Sidebar, VideoCard, VideoGrid, Player, ReactionBar,
+                   SubscribeButton, SaveButton, Comments, studio forms, and the
+                   marketing components
 tests/             node:test data-layer checks
 ```
 
-## Notes / deliberate scope choices
+## Testing
 
-- **No global loading skeleton** — local SQLite reads are sub-millisecond, and a streaming
-  `loading.tsx` turns `notFound()` into a soft-404 (HTTP 200). Dropped it to keep real 404s.
-- **View counting** is per page-load (fine for a local app). **Theater mode** was skipped.
-- When this needs real scale/multi-user hosting, swap `node:sqlite` for Postgres and add
-  Mux webhooks (status is polled locally instead of webhook'd).
+```bash
+npm test
+```
+
+The suite uses an in-memory database and covers channels, videos and search,
+visibility, reactions and counter sync, subscriptions, threaded comments,
+playlists, watch history, notifications, comment likes, and trending.
+
+## Notes
+
+- Demo content is served through Mux public test assets so the app looks populated
+  out of the box. Real uploads use your own Mux account.
+- View counting is per page load, which is fine for a local app.
+- When this needs real scale and multi-user hosting, swap `node:sqlite` for Postgres
+  and add Mux webhooks in place of status polling.
